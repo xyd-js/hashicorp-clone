@@ -1,0 +1,1137 @@
+{
+    "name": "HashiCorp-style multi-product (terrarium)",
+    "description": "The terrarium theme: full-width, high-contrast docs with a global product switcher (Nomad / Consul / Vault / Terraform), per-product tab bars, per-section sidebars, and per-product brand accents. Content mirrors the real HashiCorp docs.",
+    "theme": {
+        "name": "terrarium",
+        "logo": "/logo.svg",
+        "icons": {
+            "library": [
+                {
+                    "name": "lucide",
+                    "default": true
+                },
+                "./icons/terraform-icons.json"
+            ]
+        }
+    },
+    "components": {
+        "filterSidebar": {
+            "placeholder": "Filter sidebar",
+            "routes": [
+                "terraform/language"
+            ]
+        }
+    },
+    "navigation": {
+        "segments": [
+            {
+                "title": "Products",
+                "appearance": "logoTrailing",
+                "trigger": "hover",
+                "pages": [
+                    {
+                        "title": "Nomad",
+                        "page": "nomad",
+                        "href": "nomad/docs/what-is-nomad",
+                        "icon": "/nomad.svg",
+                        "color": "#00ca8e"
+                    },
+                    {
+                        "title": "Consul",
+                        "page": "consul",
+                        "href": "consul/docs/intro",
+                        "icon": "/consul.svg",
+                        "color": "#dc477d"
+                    },
+                    {
+                        "title": "Vault",
+                        "page": "vault",
+                        "href": "vault/docs/about-vault/what-is-vault",
+                        "icon": "/vault.svg",
+                        "color": "#ffcf25"
+                    },
+                    {
+                        "title": "Terraform",
+                        "page": "terraform",
+                        "href": "terraform/intro/index",
+                        "icon": "/terraform.svg",
+                        "color": "#7b42bc"
+                    }
+                ],
+                "iconOnly": true,
+                "component": {
+                    "import": "./.docs/components/HashiCorpMenu"
+                }
+            },
+            {
+                "route": "nomad",
+                "appearance": "tabs",
+                "pages": [
+                    {
+                        "title": "Documentation",
+                        "page": "nomad/docs",
+                        "href": "nomad/docs/what-is-nomad"
+                    },
+                    {
+                        "title": "API",
+                        "page": "nomad/api",
+                        "href": "nomad/api/index"
+                    },
+                    {
+                        "title": "CLI",
+                        "page": "nomad/cli",
+                        "href": "nomad/cli/index"
+                    },
+                    {
+                        "title": "Tools",
+                        "page": "nomad/tools",
+                        "href": "nomad/tools/index"
+                    },
+                    {
+                        "title": "Plugins",
+                        "page": "nomad/plugins",
+                        "href": "nomad/plugins/drivers"
+                    }
+                ]
+            },
+            {
+                "route": "consul",
+                "appearance": "tabs",
+                "pages": [
+                    {
+                        "title": "Documentation",
+                        "page": "consul/docs",
+                        "href": "consul/docs/intro"
+                    },
+                    {
+                        "title": "API",
+                        "page": "consul/api",
+                        "href": "consul/api/index"
+                    },
+                    {
+                        "title": "CLI",
+                        "page": "consul/cli",
+                        "href": "consul/cli/index"
+                    }
+                ]
+            },
+            {
+                "route": "vault",
+                "appearance": "tabs",
+                "pages": [
+                    {
+                        "title": "Documentation",
+                        "page": "vault/docs",
+                        "href": "vault/docs/about-vault/what-is-vault"
+                    },
+                    {
+                        "title": "API",
+                        "page": "vault/api",
+                        "href": "vault/api/libraries"
+                    }
+                ]
+            },
+            {
+                "route": "terraform",
+                "appearance": "tabs",
+                "pages": [
+                    {
+                        "title": "Install",
+                        "page": "terraform/install",
+                        "href": "terraform/install/index"
+                    },
+                    {
+                        "title": "Tutorials",
+                        "page": "terraform/tutorials",
+                        "href": "terraform/tutorials/index"
+                    },
+                    {
+                        "title": "Documentation",
+                        "trigger": "hover",
+                        "dropdownMenu": {
+                            "itemsPerColumn": 7,
+                            "items": [
+                                {
+                                    "title": "Intro to Terraform",
+                                    "page": "terraform/intro",
+                                    "href": "terraform/intro/index",
+                                    "icon": "tf:intro"
+                                },
+                                {
+                                    "title": "Configuration Language",
+                                    "page": "terraform/language",
+                                    "href": "terraform/language/providers",
+                                    "icon": "tf:language"
+                                },
+                                {
+                                    "title": "Terraform CLI",
+                                    "page": "terraform/cli",
+                                    "href": "terraform/cli/index",
+                                    "icon": "tf:cli"
+                                },
+                                {
+                                    "title": "HCP Terraform",
+                                    "page": "terraform/hcp",
+                                    "href": "terraform/hcp/index",
+                                    "icon": "tf:hcp"
+                                },
+                                {
+                                    "title": "Terraform Enterprise",
+                                    "page": "terraform/enterprise",
+                                    "href": "terraform/enterprise/index",
+                                    "icon": "tf:enterprise"
+                                },
+                                {
+                                    "title": "Terraform MCP Server",
+                                    "page": "terraform/mcp-server",
+                                    "href": "terraform/mcp-server/index",
+                                    "icon": "tf:cli"
+                                },
+                                {
+                                    "title": "Terraform Migrate",
+                                    "page": "terraform/migrate",
+                                    "href": "terraform/migrate/index",
+                                    "icon": "tf:intro"
+                                },
+                                {
+                                    "title": "Provider Use",
+                                    "page": "terraform/provider-use",
+                                    "href": "terraform/provider-use/index",
+                                    "icon": "tf:providers"
+                                },
+                                {
+                                    "title": "Terraform Policy",
+                                    "page": "terraform/policy",
+                                    "href": "terraform/policy/index",
+                                    "icon": "tf:language",
+                                    "description": "BETA"
+                                },
+                                {
+                                    "title": "Plugin Development",
+                                    "page": "terraform/plugin",
+                                    "href": "terraform/plugin/index",
+                                    "icon": "tf:plugin"
+                                },
+                                {
+                                    "title": "Registry Publishing",
+                                    "page": "terraform/registry",
+                                    "href": "terraform/registry/index",
+                                    "icon": "tf:registry"
+                                },
+                                {
+                                    "title": "Integration Program",
+                                    "page": "terraform/integration-program",
+                                    "href": "terraform/integration-program/index",
+                                    "icon": "tf:integration"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "title": "Sandbox",
+                        "href": "terraform/intro/core-workflow"
+                    }
+                ]
+            },
+            {
+                "route": "terraform",
+                "appearance": {
+                    "kind": "sidebarDropdown",
+                    "options": {
+                        "fixed": true
+                    }
+                },
+                "pages": [
+                    {
+                        "title": "Intro to Terraform",
+                        "page": "terraform/intro",
+                        "href": "terraform/intro/index",
+                        "icon": "tf:intro"
+                    },
+                    {
+                        "title": "Configuration Language",
+                        "page": "terraform/language",
+                        "href": "terraform/language/providers",
+                        "icon": "tf:language"
+                    },
+                    {
+                        "title": "Terraform CLI",
+                        "page": "terraform/cli",
+                        "href": "terraform/cli/index",
+                        "icon": "tf:cli"
+                    },
+                    {
+                        "title": "HCP Terraform",
+                        "page": "terraform/hcp",
+                        "href": "terraform/hcp/index",
+                        "icon": "tf:hcp"
+                    },
+                    {
+                        "title": "Terraform Enterprise",
+                        "page": "terraform/enterprise",
+                        "href": "terraform/enterprise/index",
+                        "icon": "tf:enterprise"
+                    },
+                    {
+                        "title": "Terraform MCP Server",
+                        "page": "terraform/mcp-server",
+                        "href": "terraform/mcp-server/index",
+                        "icon": "tf:cli"
+                    },
+                    {
+                        "title": "Terraform Migrate",
+                        "page": "terraform/migrate",
+                        "href": "terraform/migrate/index",
+                        "icon": "tf:intro"
+                    },
+                    {
+                        "title": "Provider Use",
+                        "page": "terraform/provider-use",
+                        "href": "terraform/provider-use/index",
+                        "icon": "tf:providers"
+                    },
+                    {
+                        "title": "Terraform Policy",
+                        "page": "terraform/policy",
+                        "href": "terraform/policy/index",
+                        "icon": "tf:language",
+                        "description": "BETA"
+                    },
+                    {
+                        "title": "Plugin Development",
+                        "page": "terraform/plugin",
+                        "href": "terraform/plugin/index",
+                        "icon": "tf:plugin"
+                    },
+                    {
+                        "title": "Registry Publishing",
+                        "page": "terraform/registry",
+                        "href": "terraform/registry/index",
+                        "icon": "tf:registry"
+                    },
+                    {
+                        "title": "Integration Program",
+                        "page": "terraform/integration-program",
+                        "href": "terraform/integration-program/index",
+                        "icon": "tf:integration"
+                    }
+                ]
+            }
+        ],
+        "sidebar": [
+            "overview",
+            {
+                "route": "nomad/docs",
+                "pages": [
+                    {
+                        "group": "Get Started",
+                        "pages": [
+                            "nomad/docs/what-is-nomad",
+                            "nomad/docs/quickstart",
+                            "nomad/docs/use-cases",
+                            {
+                                "group": "Architecture",
+                                "pages": [
+                                    "nomad/docs/architecture",
+                                    {
+                                        "group": "Cluster",
+                                        "pages": [
+                                            "nomad/docs/architecture/cluster/consensus",
+                                            "nomad/docs/architecture/cluster/federation",
+                                            "nomad/docs/architecture/cluster/node-pools"
+                                        ]
+                                    },
+                                    "nomad/docs/architecture/cpu",
+                                    {
+                                        "group": "Security",
+                                        "pages": [
+                                            "nomad/docs/architecture/security",
+                                            "nomad/docs/architecture/security/gossip"
+                                        ]
+                                    },
+                                    {
+                                        "group": "Storage",
+                                        "pages": [
+                                            "nomad/docs/architecture/storage",
+                                            "nomad/docs/architecture/storage/csi",
+                                            "nomad/docs/architecture/storage/host-volumes",
+                                            "nomad/docs/architecture/storage/stateful-workloads"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "group": "Concepts",
+                                "pages": [
+                                    "nomad/docs/concepts/filesystem",
+                                    "nomad/docs/concepts/job",
+                                    "nomad/docs/concepts/variables",
+                                    {
+                                        "group": "Scheduling",
+                                        "pages": [
+                                            "nomad/docs/concepts/scheduling",
+                                            "nomad/docs/concepts/scheduling/how-scheduling-works",
+                                            "nomad/docs/concepts/scheduling/placement",
+                                            "nomad/docs/concepts/scheduling/preemption",
+                                            "nomad/docs/concepts/scheduling/schedulers"
+                                        ]
+                                    },
+                                    "nomad/docs/concepts/stateful-deployments",
+                                    "nomad/docs/concepts/workload-identity"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "group": "Nomad Operations",
+                        "pages": [
+                            {
+                                "group": "Deploy And Run Nomad",
+                                "pages": [
+                                    "nomad/docs/deploy",
+                                    {
+                                        "group": "Production Deployment",
+                                        "pages": [
+                                            "nomad/docs/deploy/production",
+                                            "nomad/docs/deploy/production/requirements",
+                                            "nomad/docs/deploy/production/reference-architecture",
+                                            "nomad/docs/deploy/production/windows-service"
+                                        ]
+                                    },
+                                    "nomad/docs/deploy/nomad-agent",
+                                    {
+                                        "group": "Build Nomad Clusters",
+                                        "pages": [
+                                            "nomad/docs/deploy/clusters",
+                                            "nomad/docs/deploy/clusters/connect-nodes",
+                                            "nomad/docs/deploy/clusters/federation-considerations",
+                                            "nomad/docs/deploy/clusters/federation-failure-scenarios",
+                                            "nomad/docs/deploy/clusters/federate-regions",
+                                            "nomad/docs/deploy/clusters/reverse-proxy-ui"
+                                        ]
+                                    },
+                                    {
+                                        "group": "Configure Task Drivers",
+                                        "pages": [
+                                            "nomad/docs/deploy/task-driver",
+                                            "nomad/docs/deploy/task-driver/docker",
+                                            "nomad/docs/deploy/task-driver/exec",
+                                            "nomad/docs/deploy/task-driver/java",
+                                            "nomad/docs/deploy/task-driver/qemu",
+                                            "nomad/docs/deploy/task-driver/raw_exec"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "nomad/api",
+                "pages": [
+                    "nomad/api/index",
+                    "nomad/api/libraries-and-sdks",
+                    "nomad/api/json-jobs",
+                    "nomad/api/task-api",
+                    {
+                        "group": "ACL",
+                        "pages": [
+                            "nomad/api/acl",
+                            "nomad/api/acl/auth-methods",
+                            "nomad/api/acl/binding-rules",
+                            "nomad/api/acl/login",
+                            "nomad/api/acl/oidc",
+                            "nomad/api/acl/policies"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "nomad/cli",
+                "pages": [
+                    "nomad/cli/index",
+                    {
+                        "group": "ACL",
+                        "pages": [
+                            "nomad/cli/acl",
+                            "nomad/cli/acl/bootstrap",
+                            {
+                                "group": "Auth-Method",
+                                "pages": [
+                                    "nomad/cli/acl/auth-method/create",
+                                    "nomad/cli/acl/auth-method/delete",
+                                    "nomad/cli/acl/auth-method/info",
+                                    "nomad/cli/acl/auth-method/list",
+                                    "nomad/cli/acl/auth-method/update"
+                                ]
+                            },
+                            {
+                                "group": "Binding-Rule",
+                                "pages": [
+                                    "nomad/cli/acl/binding-rule/create",
+                                    "nomad/cli/acl/binding-rule/delete",
+                                    "nomad/cli/acl/binding-rule/info",
+                                    "nomad/cli/acl/binding-rule/list"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "nomad/tools",
+                "pages": [
+                    "nomad/tools/index",
+                    {
+                        "group": "Nomad Autoscaler",
+                        "pages": [
+                            "nomad/tools/autoscaling",
+                            {
+                                "group": "Concepts",
+                                "pages": [
+                                    "nomad/tools/autoscaling/concepts",
+                                    {
+                                        "group": "Policy Evaluation",
+                                        "pages": [
+                                            "nomad/tools/autoscaling/concepts/policy-eval",
+                                            "nomad/tools/autoscaling/concepts/policy-eval/checks",
+                                            "nomad/tools/autoscaling/concepts/policy-eval/node-selector-strategy"
+                                        ]
+                                    },
+                                    {
+                                        "group": "Plugins",
+                                        "pages": [
+                                            "nomad/tools/autoscaling/concepts/plugins",
+                                            "nomad/tools/autoscaling/concepts/plugins/base"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "nomad/plugins",
+                "pages": [
+                    {
+                        "group": "Task Drivers",
+                        "pages": [
+                            "nomad/plugins/drivers",
+                            "nomad/plugins/drivers/exec2",
+                            "nomad/plugins/drivers/podman",
+                            {
+                                "group": "Virt",
+                                "pages": [
+                                    "nomad/plugins/drivers/virt",
+                                    "nomad/plugins/drivers/virt/install",
+                                    "nomad/plugins/drivers/virt/task-config"
+                                ]
+                            },
+                            {
+                                "group": "Community",
+                                "pages": [
+                                    "nomad/plugins/drivers/community"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "group": "Devices",
+                        "pages": [
+                            "nomad/plugins/devices",
+                            "nomad/plugins/devices/nvidia",
+                            "nomad/plugins/devices/usb"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "consul/docs",
+                "pages": [
+                    {
+                        "fixed": true,
+                        "component": {
+                            "import": "./.docs/components/TryNewConsulVersion",
+                            "props": {
+                                "version": "1.21"
+                            }
+                        }
+                    },
+                    "consul/docs/intro",
+                    {
+                        "group": "Why Choose Consul?",
+                        "pages": [
+                            "consul/docs/consul-vs-other",
+                            "consul/docs/consul-vs-other/service-mesh-compare",
+                            "consul/docs/consul-vs-other/dns-tools-compare",
+                            "consul/docs/consul-vs-other/config-management-compare",
+                            "consul/docs/consul-vs-other/api-gateway-compare"
+                        ]
+                    },
+                    {
+                        "group": "Core Concepts",
+                        "pages": [
+                            "consul/docs/concepts/service-discovery",
+                            "consul/docs/concepts/service-mesh"
+                        ]
+                    },
+                    {
+                        "group": "Get Started",
+                        "pages": [
+                            "consul/docs/install",
+                            "consul/docs/install/manual-bootstrap",
+                            "consul/docs/install/glossary",
+                            "consul/docs/install/ports",
+                            "consul/docs/install/bootstrapping",
+                            "consul/docs/install/cloud-auto-join",
+                            "consul/docs/install/performance"
+                        ]
+                    },
+                    {
+                        "group": "Architecture",
+                        "pages": [
+                            "consul/docs/architecture",
+                            "consul/docs/architecture/catalog",
+                            "consul/docs/architecture/improving-consul-resilience",
+                            "consul/docs/architecture/anti-entropy",
+                            "consul/docs/architecture/consensus",
+                            "consul/docs/architecture/gossip",
+                            "consul/docs/architecture/jepsen",
+                            "consul/docs/architecture/coordinates",
+                            "consul/docs/architecture/scale",
+                            "consul/docs/architecture/capacity-planning"
+                        ]
+                    },
+                    {
+                        "group": "Release Notes",
+                        "pages": [
+                            "consul/docs/release-notes",
+                            {
+                                "group": "Consul",
+                                "pages": [
+                                    "consul/docs/release-notes/consul/v1_20_x",
+                                    "consul/docs/release-notes/consul/v1_19_x",
+                                    "consul/docs/release-notes/consul/v1_18_x",
+                                    "consul/docs/release-notes/consul/v1_17_x",
+                                    "consul/docs/release-notes/consul/v1_16_x",
+                                    "consul/docs/release-notes/consul/v1_15_x",
+                                    "consul/docs/release-notes/consul/v1_14_x",
+                                    "consul/docs/release-notes/consul/v1_13_x",
+                                    "consul/docs/release-notes/consul/v1_12_x",
+                                    "consul/docs/release-notes/consul/v1_11_x"
+                                ]
+                            },
+                            {
+                                "group": "Consul K8s",
+                                "pages": [
+                                    "consul/docs/release-notes/consul-k8s/v1_6_x",
+                                    "consul/docs/release-notes/consul-k8s/v1_5_x",
+                                    "consul/docs/release-notes/consul-k8s/v1_4_x",
+                                    "consul/docs/release-notes/consul-k8s/v1_3_x",
+                                    "consul/docs/release-notes/consul-k8s/v1_2_x",
+                                    "consul/docs/release-notes/consul-k8s/v1_1_x"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "consul/api",
+                "pages": [
+                    "consul/api/index",
+                    "consul/api/api-structure",
+                    {
+                        "group": "API Features",
+                        "pages": [
+                            "consul/api/features/consistency",
+                            "consul/api/features/blocking",
+                            "consul/api/features/filtering",
+                            "consul/api/features/caching"
+                        ]
+                    },
+                    {
+                        "group": "ACLS",
+                        "pages": [
+                            "consul/api/acl",
+                            "consul/api/acl/tokens",
+                            "consul/api/acl/policies",
+                            "consul/api/acl/templated-policies"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "consul/cli",
+                "pages": [
+                    "consul/cli/index",
+                    {
+                        "group": "ACL",
+                        "pages": [
+                            "consul/cli/acl",
+                            {
+                                "group": "Auth-Method",
+                                "pages": [
+                                    "consul/cli/acl/auth-method",
+                                    "consul/cli/acl/auth-method/create",
+                                    "consul/cli/acl/auth-method/delete",
+                                    "consul/cli/acl/auth-method/list",
+                                    "consul/cli/acl/auth-method/read",
+                                    "consul/cli/acl/auth-method/update"
+                                ]
+                            },
+                            {
+                                "group": "Binding-Rule",
+                                "pages": [
+                                    "consul/cli/acl/binding-rule",
+                                    "consul/cli/acl/binding-rule/create"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "vault/docs",
+                "pages": [
+                    {
+                        "group": "About Vault",
+                        "pages": [
+                            "vault/docs/about-vault/what-is-vault",
+                            {
+                                "group": "Why Use Vault?",
+                                "pages": [
+                                    "vault/docs/about-vault/why-use-vault",
+                                    "vault/docs/about-vault/why-use-vault/3rd-party-secrets",
+                                    "vault/docs/about-vault/why-use-vault/certificates",
+                                    "vault/docs/about-vault/why-use-vault/identities",
+                                    "vault/docs/about-vault/why-use-vault/static-secrets",
+                                    "vault/docs/about-vault/why-use-vault/sensitive-data",
+                                    "vault/docs/about-vault/why-use-vault/regulatory-compliance"
+                                ]
+                            },
+                            "vault/docs/about-vault/how-vault-works"
+                        ]
+                    },
+                    {
+                        "group": "Partnerships",
+                        "pages": [
+                            "vault/docs/partners",
+                            "vault/docs/partners/protocols",
+                            "vault/docs/partners/hsm",
+                            "vault/docs/partners/external-keys",
+                            "vault/docs/partners/program"
+                        ]
+                    },
+                    {
+                        "group": "Key Concepts",
+                        "pages": [
+                            "vault/docs/concepts",
+                            "vault/docs/concepts/dev-server",
+                            "vault/docs/concepts/seal",
+                            "vault/docs/concepts/namespace-api-lock",
+                            "vault/docs/concepts/lease",
+                            "vault/docs/concepts/auth",
+                            "vault/docs/concepts/tokens",
+                            "vault/docs/concepts/identity",
+                            "vault/docs/concepts/oidc-provider",
+                            "vault/docs/concepts/response-wrapping"
+                        ]
+                    },
+                    {
+                        "group": "Quickstarts",
+                        "pages": [
+                            "vault/docs/get-started/developer-qs",
+                            "vault/docs/get-started/operations-qs"
+                        ]
+                    },
+                    {
+                        "group": "Recent Updates",
+                        "pages": [
+                            "vault/docs/updates/release-notes",
+                            "vault/docs/updates/important-changes",
+                            "vault/docs/updates/deprecation",
+                            "vault/docs/updates/lts-tracker",
+                            "vault/docs/updates/change-tracker"
+                        ]
+                    },
+                    {
+                        "group": "OPERATIONS",
+                        "pages": [
+                            {
+                                "group": "Get Vault",
+                                "pages": [
+                                    "vault/docs/get-vault",
+                                    "vault/docs/get-vault/build-from-code",
+                                    "vault/docs/get-vault/install-binary"
+                                ]
+                            },
+                            {
+                                "group": "License Vault",
+                                "pages": [
+                                    "vault/docs/license",
+                                    "vault/docs/license/autoloading",
+                                    "vault/docs/license/change-license",
+                                    "vault/docs/license/product-usage-reporting",
+                                    {
+                                        "group": "Utilization Reporting",
+                                        "pages": [
+                                            "vault/docs/license/utilization/auto-reporting",
+                                            "vault/docs/license/utilization/manual-reporting"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "group": "Configure Vault",
+                                "pages": [
+                                    "vault/docs/configuration",
+                                    "vault/docs/configuration/ui"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "vault/api",
+                "pages": [
+                    "vault/api/libraries",
+                    "vault/api/relatedtools",
+                    {
+                        "group": "Secrets Engines",
+                        "pages": [
+                            "vault/api/secret",
+                            "vault/api/secret/alicloud",
+                            "vault/api/secret/aws",
+                            "vault/api/secret/azure",
+                            "vault/api/secret/cassandra",
+                            "vault/api/secret/consul",
+                            "vault/api/secret/cubbyhole",
+                            {
+                                "group": "Databases",
+                                "pages": [
+                                    "vault/api/secret/databases"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/intro",
+                "pages": [
+                    {
+                        "group": "Introduction To Terraform",
+                        "pages": [
+                            "terraform/intro/index",
+                            "terraform/intro/use-cases",
+                            "terraform/intro/terraform-editions",
+                            "terraform/intro/core-workflow",
+                            {
+                                "group": "Phases Of Terraform Adoption",
+                                "pages": [
+                                    "terraform/intro/phases",
+                                    "terraform/intro/phases/adopt",
+                                    "terraform/intro/phases/collaborate",
+                                    "terraform/intro/phases/scale",
+                                    "terraform/intro/phases/govern"
+                                ]
+                            },
+                            {
+                                "group": "Terraform Vs. Alternatives",
+                                "pages": [
+                                    "terraform/intro/vs",
+                                    "terraform/intro/vs/chef-puppet",
+                                    "terraform/intro/vs/cloudformation"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/language",
+                "pages": [
+                    {
+                        "group": "Configure Providers",
+                        "pages": [
+                            "terraform/language/providers",
+                            "terraform/language/providers/requirements",
+                            "terraform/language/block/provider",
+                            "terraform/language/block/terraform"
+                        ]
+                    },
+                    {
+                        "group": "Resources",
+                        "pages": [
+                            "terraform/language/resources",
+                            "terraform/language/resources/configure",
+                            "terraform/language/resources/destroy",
+                            "terraform/language/block/resource"
+                        ]
+                    },
+                    {
+                        "group": "Data Sources",
+                        "pages": [
+                            "terraform/language/data-sources",
+                            "terraform/language/block/data"
+                        ]
+                    },
+                    {
+                        "group": "Variables",
+                        "pages": [
+                            "terraform/language/values/variables",
+                            "terraform/language/block/variable"
+                        ]
+                    },
+                    {
+                        "group": "Locals",
+                        "pages": [
+                            "terraform/language/values/locals",
+                            "terraform/language/block/locals"
+                        ]
+                    },
+                    {
+                        "group": "Outputs",
+                        "pages": [
+                            "terraform/language/values/outputs",
+                            "terraform/language/block/output"
+                        ]
+                    },
+                    {
+                        "group": "Modules",
+                        "pages": [
+                            "terraform/language/modules",
+                            "terraform/language/modules/configuration"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/cli",
+                "pages": [
+                    {
+                        "group": "Terraform CLI",
+                        "pages": [
+                            "terraform/cli/index",
+                            {
+                                "group": "Initializing Working Directories",
+                                "pages": [
+                                    "terraform/cli/init"
+                                ]
+                            },
+                            {
+                                "group": "Provisioning Infrastructure",
+                                "pages": [
+                                    "terraform/cli/run"
+                                ]
+                            },
+                            {
+                                "group": "Authenticating",
+                                "pages": [
+                                    "terraform/cli/auth"
+                                ]
+                            },
+                            {
+                                "group": "Writing And Modifying Code",
+                                "pages": [
+                                    "terraform/cli/code"
+                                ]
+                            },
+                            {
+                                "group": "Inspecting Infrastructure",
+                                "pages": [
+                                    "terraform/cli/inspect"
+                                ]
+                            },
+                            {
+                                "group": "Import Infrastructure",
+                                "pages": [
+                                    "terraform/cli/import",
+                                    "terraform/cli/import/usage"
+                                ]
+                            },
+                            {
+                                "group": "Manually Update State",
+                                "pages": [
+                                    "terraform/cli/state",
+                                    "terraform/cli/state/resource-addressing",
+                                    {
+                                        "group": "Inspecting State",
+                                        "pages": [
+                                            "terraform/cli/state/inspect"
+                                        ]
+                                    },
+                                    {
+                                        "group": "Forcing Re-Creation (Tainting)",
+                                        "pages": [
+                                            "terraform/cli/state/taint"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/internals",
+                "pages": [
+                    {
+                        "group": "Terraform Internals",
+                        "pages": [
+                            "terraform/internals/index",
+                            "terraform/internals/credentials-helpers",
+                            "terraform/internals/debugging",
+                            "terraform/internals/module-registry-protocol",
+                            "terraform/internals/provider-network-mirror-protocol",
+                            "terraform/internals/provider-registry-protocol",
+                            "terraform/internals/graph",
+                            "terraform/internals/login-protocol",
+                            "terraform/internals/json-format",
+                            "terraform/internals/remote-service-discovery"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/hcp",
+                "pages": [
+                    {
+                        "group": "HCP Terraform",
+                        "pages": [
+                            "terraform/hcp/index",
+                            "terraform/hcp/actions",
+                            "terraform/hcp/migrate"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/enterprise",
+                "pages": [
+                    {
+                        "group": "Terraform Enterprise",
+                        "pages": [
+                            "terraform/enterprise/index",
+                            "terraform/enterprise/migrate"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/mcp-server",
+                "pages": [
+                    {
+                        "group": "Terraform MCP Server",
+                        "pages": [
+                            "terraform/mcp-server/index",
+                            "terraform/mcp-server/prompt",
+                            "terraform/mcp-server/security"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/migrate",
+                "pages": [
+                    {
+                        "group": "Terraform Migrate",
+                        "pages": [
+                            "terraform/migrate/index",
+                            "terraform/migrate/install",
+                            "terraform/migrate/authenticate"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/provider-use",
+                "pages": [
+                    {
+                        "group": "Provider Use",
+                        "pages": [
+                            "terraform/provider-use/index",
+                            "terraform/provider-use/requirements"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/policy",
+                "pages": [
+                    {
+                        "group": "Terraform Policy",
+                        "pages": [
+                            "terraform/policy/index",
+                            "terraform/policy/install",
+                            "terraform/policy/compare"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/plugin",
+                "pages": [
+                    {
+                        "group": "Plugin Development",
+                        "pages": [
+                            "terraform/plugin/index",
+                            "terraform/plugin/how-terraform-works",
+                            "terraform/plugin/framework-benefits"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/registry",
+                "pages": [
+                    {
+                        "group": "Registry Publishing",
+                        "pages": [
+                            "terraform/registry/index",
+                            "terraform/registry/private",
+                            "terraform/registry/faq"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/integration-program",
+                "pages": [
+                    {
+                        "group": "Integration Program",
+                        "pages": [
+                            "terraform/integration-program/index"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/install",
+                "pages": [
+                    {
+                        "group": "Install",
+                        "pages": [
+                            "terraform/install/index"
+                        ]
+                    }
+                ]
+            },
+            {
+                "route": "terraform/tutorials",
+                "pages": [
+                    {
+                        "group": "Tutorials",
+                        "pages": [
+                            "terraform/tutorials/index"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

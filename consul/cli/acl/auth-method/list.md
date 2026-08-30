@@ -1,0 +1,65 @@
+---
+title: 'Commands: ACL Auth Method List'
+description: The `consul acl auth-method list` command outputs a list of active auth methods.
+---
+
+# Consul ACL Auth Method List
+
+Command: `consul acl auth-method list`
+
+Corresponding HTTP API Endpoint: [\[GET\] /v1/acl/auth-methods](/consul/api-docs/acl/auth-methods#list-auth-methods)
+
+The `acl auth-method list` command lists all auth methods. By default it will not show metadata.
+
+The table below shows this command's [required ACLs](/consul/api/acl). Configuration of
+[blocking queries](/consul/api/acl) and [agent caching](/consul/api/acl)
+are not supported from commands, but may be from the corresponding HTTP endpoint.
+
+| ACL Required |
+| ------------ |
+| `acl:read`   |
+
+## Usage
+
+Usage: `consul acl auth-method list`
+
+#### Command Options
+
+- `-meta` - Indicates that auth method metadata such as the raft indices should
+  be shown for each entry.
+
+- `-format={pretty|json}` - Command output format. The default value is `pretty`.
+
+#### Enterprise Options
+
+#### API Options
+
+## Examples
+
+Default listing.
+
+```shell-session
+$ consul acl auth-method list
+minikube:
+   Type:         kubernetes
+   Description:  minikube auth method
+minikube-two:
+   Type:         kubernetes
+   Description:  dev cluster
+```
+
+Show Metadata.
+
+```shell-session
+$ consul acl auth-method list -meta
+minikube:
+   Type:         kubernetes
+   Description:  minikube auth method
+   Create Index: 443
+   Modify Index: 443
+minikube-two:
+   Type:         kubernetes
+   Description:  dev cluster
+   Create Index: 445
+   Modify Index: 445
+```

@@ -1,0 +1,21 @@
+---
+title: Inspect Terraform state
+description: The `terraform state` group of commands help you inspect Terraform state. Learn how inspecting Terraform state can help you read and update state.
+---
+
+# Inspect Terraform State Overview
+
+Terraform includes some commands for reading and updating state without taking
+any other actions.
+
+- [The `terraform state list` command](/terraform/cli/index)
+  shows the resource addresses for every resource Terraform knows about in a
+  configuration, optionally filtered by partial resource address.
+
+- [The `terraform state show` command](/terraform/cli/index)
+  displays detailed state data about one resource.
+
+- [The `terraform refresh` command](/terraform/cli/index) updates
+  state data to match the real-world condition of the managed resources. This is
+  done automatically during plans and applies, but not when interacting with
+  state directly.

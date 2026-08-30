@@ -1,0 +1,54 @@
+---
+title: 'Commands: ACL Auth Method Read'
+description: The `consul acl auth-method read` command outputs configuration details for a specified auth method.
+---
+
+# Consul ACL Auth Method Read
+
+Command: `consul acl auth-method read`
+
+Corresponding HTTP API Endpoint: [\[GET\] /v1/acl/auth-method/:name](/consul/api-docs/acl/auth-methods#read-an-auth-method)
+
+The `acl auth-method read` command reads and displays an auth method's details.
+
+The table below shows this command's [required ACLs](/consul/api/acl). Configuration of
+[blocking queries](/consul/api/acl) and [agent caching](/consul/api/acl)
+are not supported from commands, but may be from the corresponding HTTP endpoint.
+
+| ACL Required |
+| ------------ |
+| `acl:read`   |
+
+## Usage
+
+Usage: `consul acl auth-method read [options] [args]`
+
+#### Command Options
+
+- `-meta` - Indicates that auth method metadata such as the raft
+  indices should be shown for each entry.
+
+- `-name=<string>` - The name of the auth method to read.
+
+- `-format={pretty|json}` - Command output format. The default value is `pretty`.
+
+#### Enterprise Options
+
+#### API Options
+
+## Examples
+
+Get auth method details:
+
+```shell-session
+$ consul acl auth-method read -name minikube
+Name:         minikube
+Type:         kubernetes
+Description:  minikube auth method
+Config:
+{
+  "CACert": "-----BEGIN CERTIFICATE-----\n...-----END CERTIFICATE-----\n",
+  "Host": "https://192.0.2.42:8443",
+  "ServiceAccountJWT": "eyJhbGciOiJSUzI1NiIsImtpZCI..."
+}
+```
